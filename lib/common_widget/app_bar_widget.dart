@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-Widget appBarWidget(context) {
+import '../components/app_sign_in.dart';
+
+PreferredSizeWidget appBarWidget(BuildContext context) {
   return AppBar(
     elevation: 0.0,
     centerTitle: true,
     title: Image.asset(
-      "assets/images/ic_app_icon.png",
+      'assets/images/ic_app_icon.png',
       width: 80,
       height: 40,
     ),
@@ -16,11 +17,13 @@ Widget appBarWidget(context) {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => AppSignIn()),
+            MaterialPageRoute(builder: (context) => const AppSignIn()),
           );
         },
-        icon: Icon(FontAwesomeIcons.user),
-        color: Color(0xFF323232),
+        icon: const HugeIcon(
+          icon: HugeIcons.strokeRoundedUser,
+          color: Color(0xFF323232),
+        ),
       ),
     ],
   );

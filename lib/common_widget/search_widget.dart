@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 class SearchWidget extends StatelessWidget {
+  const SearchWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -16,7 +19,7 @@ class SearchWidget extends StatelessWidget {
                 ),
               ),
               filled: true,
-              prefixIcon: Icon(Icons.search),
+              prefixIcon: const HugeIcon(icon: HugeIcons.strokeRoundedSearch01),
               fillColor: Color(0xFFF2F4F5),
               hintStyle: new TextStyle(color: Colors.grey[600]),
               hintText: "What would your like to buy?",
