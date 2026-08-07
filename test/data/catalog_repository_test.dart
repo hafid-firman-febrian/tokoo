@@ -103,6 +103,7 @@ void main() {
 
     final brands = await repository.fetchBrands();
 
+    expect(uri.path, '/products');
     expect(uri.queryParameters['limit'], '0');
     expect(uri.queryParameters['select'], 'brand,thumbnail');
     expect(brands.map((b) => b.name), ['Apple']);
