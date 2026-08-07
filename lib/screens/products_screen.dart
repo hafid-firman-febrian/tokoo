@@ -1,103 +1,79 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/common_widget/app_bar_widget.dart';
-import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
-import 'package:flutter_ecommerce_app/common_widget/grid_tiles_category.dart';
-import 'package:flutter_ecommerce_app/common_widget/grid_tiles_products.dart';
-import 'package:flutter_ecommerce_app/models/ProductsModel.dart';
-import 'package:flutter_ecommerce_app/utils/Urls.dart';
-import 'package:http/http.dart';
+
+import '../common_widget/app_bar_widget.dart';
+import '../common_widget/circular_progress.dart';
+import '../common_widget/error_view.dart';
+import '../common_widget/grid_tiles_products.dart';
+import '../data/catalog_scope.dart';
+import '../models/product_summary.dart';
+import '../models/products_query.dart';
 
 class ProductsScreen extends StatefulWidget {
-  String name;
-  String slug;
+  const ProductsScreen({super.key, required this.name, required this.query});
 
-  ProductsScreen({Key key, @required this.name, @required this.slug})
-      : super(key: key);
+  final String name;
+  final ProductsQuery query;
 
   @override
-  _ProductsScreenState createState() => _ProductsScreenState();
+  State<ProductsScreen> createState() => _ProductsScreenState();
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
+  Future<ProductPage>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= CatalogScope.of(context).fetchProducts(
+      categorySlug: widget.query.categorySlug,
+      query: widget.query.searchQuery,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appBarWidget(context),
       body: Container(
-          alignment: Alignment.topLeft,
-          padding: EdgeInsets.only(left: 10, right: 10),
-          child: ProductListWidget(
-            slug: widget.slug,
-          )),
+        alignment: Alignment.topLeft,
+        padding: const EdgeInsets.only(left: 10, right: 10),
+        child: FutureBuilder<ProductPage>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const CircularProgress();
+            }
+            if (snapshot.hasError) {
+              return ErrorView(
+                message: 'Gagal memuat produk: ${snapshot.error}',
+              );
+            }
+
+            final products = snapshot.data?.products ?? const <ProductSummary>[];
+            if (products.isEmpty) {
+              return const ErrorView(message: 'Tidak ada produk di sini.');
+            }
+
+            return GridView.count(
+              crossAxisCount: 2,
+              padding: const EdgeInsets.all(1.0),
+              childAspectRatio: 8.0 / 12.0,
+              children: products
+                  .map(
+                    (product) => GridTile(
+                      child: GridTilesProducts(
+                        name: product.title,
+                        imageUrl: product.thumbnail,
+                        productId: product.id,
+                        price: product.price,
+                      ),
+                    ),
+                  )
+                  .toList(),
+            );
+          },
+        ),
+      ),
     );
   }
-}
-
-class ProductListWidget extends StatelessWidget {
-  String slug;
-
-  ProductListWidget({Key key, this.slug}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: getProductList(slug, false),
-      builder: (context, AsyncSnapshot snapshot) {
-        switch (snapshot.connectionState) {
-          case ConnectionState.none:
-          case ConnectionState.waiting:
-            return CircularProgress();
-          default:
-            if (snapshot.hasError)
-              return Text('Error: ${snapshot.error}');
-            else
-              return createListView(context, snapshot);
-        }
-      },
-    );
-  }
-}
-
-ProductsModels products;
-
-Future<ProductsModels> getProductList(String slug, bool isSubList) async {
-  if (isSubList) {
-    products = null;
-  }
-  if (products == null) {
-    Response response;
-    response = await get(Urls.ROOT_URL + slug);
-    int statusCode = response.statusCode;
-    final body = json.decode(response.body);
-    if (statusCode == 200) {
-      products = ProductsModels.fromJson(body);
-      return products;
-    } else {
-      return products = ProductsModels();
-    }
-  } else {
-    return products;
-  }
-}
-
-Widget createListView(BuildContext context, AsyncSnapshot snapshot) {
-  ProductsModels values = snapshot.data;
-  List<Results> results = values.results;
-  return GridView.count(
-    crossAxisCount: 2,
-//    physics: NeverScrollableScrollPhysics(),
-    padding: EdgeInsets.all(1.0),
-    childAspectRatio: 8.0 / 12.0,
-    children: List<Widget>.generate(results.length, (index) {
-      return GridTile(
-          child: GridTilesProducts(
-        name: results[index].name,
-        imageUrl: results[index].imageUrls[0],
-        slug: results[index].slug,
-        price: results[index].maxPrice,
-      ));
-    }),
-  );
 }
