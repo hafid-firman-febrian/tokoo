@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/main.dart';
-import 'package:flutter_ecommerce_app/screens/wish_list_screen.dart';
-import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-class DrawerWidget extends StatefulWidget {
-  @override
-  _DrawerWidgetState createState() => _DrawerWidgetState();
-}
+import '../components/app_sign_in.dart';
+import '../main.dart';
+import '../screens/wish_list_screen.dart';
 
-class _DrawerWidgetState extends State<DrawerWidget> {
+class DrawerWidget extends StatelessWidget {
+  const DrawerWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -20,34 +18,51 @@ class _DrawerWidgetState extends State<DrawerWidget> {
           children: <Widget>[
             _createDrawerHeader(),
             _createDrawerItem(
-                icon: Icons.home,
-                text: 'Home',
-                onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => MyHomePage()),
-                    )),
+              icon: const HugeIcon(
+                icon: HugeIcons.strokeRoundedHome01,
+                color: Color(0xFF808080),
+              ),
+              text: 'Home',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const MyHomePage()),
+              ),
+            ),
             _createDrawerItem(
-                icon: FontAwesomeIcons.user,
-                text: 'Sign In',
-                onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => AppSignIn()),
-                    )),
+              icon: const HugeIcon(
+                icon: HugeIcons.strokeRoundedUser,
+                color: Color(0xFF808080),
+              ),
+              text: 'Sign In',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AppSignIn()),
+              ),
+            ),
             _createDrawerItem(
-                icon: Icons.favorite_border,
-                text: 'Wish List',
-                onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => WishListScreen()),
-                    )),
+              icon: const HugeIcon(
+                icon: HugeIcons.strokeRoundedFavourite,
+                color: Color(0xFF808080),
+              ),
+              text: 'Wish List',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const WishListScreen()),
+              ),
+            ),
             _createDrawerItem(
-                icon: Icons.call,
-                text: 'Contact Us',
-                onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => EmptyWishListScreen()),
-                    )),
+              icon: const HugeIcon(
+                icon: HugeIcons.strokeRoundedCall,
+                color: Color(0xFF808080),
+              ),
+              text: 'Contact Us',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const EmptyWishListScreen(),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -57,11 +72,12 @@ class _DrawerWidgetState extends State<DrawerWidget> {
 
 Widget _createDrawerHeader() {
   return DrawerHeader(
-      margin: EdgeInsets.zero,
-      padding: EdgeInsets.zero,
-      child: Stack(children: <Widget>[
+    margin: EdgeInsets.zero,
+    padding: EdgeInsets.zero,
+    child: Stack(
+      children: <Widget>[
         Container(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Center(
             child: Image.asset(
               'assets/images/ic_app_icon.png',
@@ -70,33 +86,36 @@ Widget _createDrawerHeader() {
             ),
           ),
         ),
-        Positioned(
-            bottom: 12.0,
-            left: 16.0,
-            child: Text("Developed for learing purpose by 'TARIKUL'",
-                style: TextStyle(
-                    color: Color(0xFF545454),
-                    fontSize: 10.0,
-                    fontWeight: FontWeight.w500))),
-      ]));
+        const Positioned(
+          bottom: 12.0,
+          left: 16.0,
+          child: Text(
+            "Developed for learing purpose by 'TARIKUL'",
+            style: TextStyle(
+              color: Color(0xFF545454),
+              fontSize: 10.0,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
-Widget _createDrawerItem(
-    {IconData icon, String text, GestureTapCallback onTap}) {
+Widget _createDrawerItem({
+  required Widget icon,
+  required String text,
+  required GestureTapCallback onTap,
+}) {
   return ListTile(
     title: Row(
       children: <Widget>[
-        Icon(
-          icon,
-          color: Color(0xFF808080),
-        ),
+        icon,
         Padding(
-          padding: EdgeInsets.only(left: 15.0),
-          child: Text(
-            text,
-            style: TextStyle(color: Color(0xFF484848)),
-          ),
-        )
+          padding: const EdgeInsets.only(left: 15.0),
+          child: Text(text, style: const TextStyle(color: Color(0xFF484848))),
+        ),
       ],
     ),
     onTap: onTap,
