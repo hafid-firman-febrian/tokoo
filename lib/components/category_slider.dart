@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_ecommerce_app/models/CategoryModel.dart';
-import 'package:flutter_ecommerce_app/common_widget/CircularProgress.dart';
-import 'package:flutter_ecommerce_app/common_widget/GridTilesCategory.dart';
+import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
+import 'package:flutter_ecommerce_app/common_widget/grid_tiles_category.dart';
 import 'package:flutter_ecommerce_app/utils/Urls.dart';
 import 'package:http/http.dart';
 

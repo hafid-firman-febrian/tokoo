@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/screens/ProductDetailScreen.dart';
-import 'package:flutter_ecommerce_app/screens/ProductsScreen.dart';
+import 'package:flutter_ecommerce_app/screens/product_detail_screen.dart';
+import 'package:flutter_ecommerce_app/screens/products_screen.dart';
 import 'package:flutter_ecommerce_app/screens/SubCategoryScreen.dart';
 
 class GridTilesProducts extends StatelessWidget {

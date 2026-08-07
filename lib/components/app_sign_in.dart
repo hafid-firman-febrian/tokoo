@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_ecommerce_app/components/AppSingUp.dart';
+import 'package:flutter_ecommerce_app/components/app_sign_up.dart';
 
 class AppSignIn extends StatefulWidget {
   @override

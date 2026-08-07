@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/common_widget/AppBarWidget.dart';
-import 'package:flutter_ecommerce_app/components/BrandHomePage.dart';
-import 'package:flutter_ecommerce_app/components/CategorySlider.dart';
-import 'package:flutter_ecommerce_app/common_widget/BottomNavBarWidget.dart';
-import 'package:flutter_ecommerce_app/common_widget/SearchWidget.dart';
-import 'package:flutter_ecommerce_app/components/ShopHomePage.dart';
+import 'package:flutter_ecommerce_app/common_widget/app_bar_widget.dart';
+import 'package:flutter_ecommerce_app/components/brand_home_page.dart';
+import 'package:flutter_ecommerce_app/components/category_slider.dart';
+import 'package:flutter_ecommerce_app/common_widget/bottom_nav_bar_widget.dart';
+import 'package:flutter_ecommerce_app/common_widget/search_widget.dart';
+import 'package:flutter_ecommerce_app/components/shop_home_page.dart';
 
 class SubCategoryScreen extends StatelessWidget {
   String slug;

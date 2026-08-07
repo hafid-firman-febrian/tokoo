@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/components/BrandHomePage.dart';
-import 'package:flutter_ecommerce_app/components/CategorySlider.dart';
-import 'package:flutter_ecommerce_app/common_widget/PopularMenu.dart';
-import 'package:flutter_ecommerce_app/common_widget/SearchWidget.dart';
-import 'package:flutter_ecommerce_app/common_widget/TopPromoSlider.dart';
-import 'package:flutter_ecommerce_app/components/ShopHomePage.dart';
+import 'package:flutter_ecommerce_app/components/brand_home_page.dart';
+import 'package:flutter_ecommerce_app/components/category_slider.dart';
+import 'package:flutter_ecommerce_app/common_widget/popular_menu.dart';
+import 'package:flutter_ecommerce_app/common_widget/search_widget.dart';
+import 'package:flutter_ecommerce_app/common_widget/top_promo_slider.dart';
+import 'package:flutter_ecommerce_app/components/shop_home_page.dart';
 
 class HomeScreen extends StatefulWidget {
   @override

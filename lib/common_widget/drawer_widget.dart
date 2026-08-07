@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ecommerce_app/main.dart';
-import 'package:flutter_ecommerce_app/screens/WishListScreen.dart';
-import 'package:flutter_ecommerce_app/components/AppSignIn.dart';
+import 'package:flutter_ecommerce_app/screens/wish_list_screen.dart';
+import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class DrawerWidget extends StatefulWidget {
