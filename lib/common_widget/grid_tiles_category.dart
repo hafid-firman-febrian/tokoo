@@ -1,65 +1,84 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/screens/products_screen.dart';
-import 'package:flutter_ecommerce_app/screens/SubCategoryScreen.dart';
+import 'package:hugeicons/hugeicons.dart';
+
+import '../models/products_query.dart';
+import '../screens/products_screen.dart';
 
 class GridTilesCategory extends StatelessWidget {
-  String name;
-  String imageUrl;
-  String slug;
-  bool fromSubProducts = false;
+  const GridTilesCategory({
+    super.key,
+    required this.name,
+    this.imageUrl,
+    this.assetImage,
+    this.destination,
+  }) : assert(
+          imageUrl != null || assetImage != null,
+          'Tepat satu sumber gambar wajib diisi',
+        );
 
-  GridTilesCategory(
-      {Key key,
-      @required this.name,
-      @required this.imageUrl,
-      @required this.slug,
-      this.fromSubProducts})
-      : super(key: key);
+  final String name;
+
+  /// Gambar jarak jauh. Diabaikan bila [assetImage] terisi.
+  final String? imageUrl;
+
+  /// Aset lokal, dipakai kategori karena DummyJSON tidak menyediakan gambarnya.
+  final String? assetImage;
+
+  /// Daftar produk yang dibuka saat ditekan. Null berarti tidak dapat ditekan.
+  final ProductsQuery? destination;
 
   @override
   Widget build(BuildContext context) {
+    final target = destination;
+
     return InkWell(
-      onTap: () {
-        if (fromSubProducts) {
-          print(slug);
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => ProductsScreen(
-                      slug: "products/?page=1&limit=12&category=" + slug,
-                      name: name,
-                    )),
-          );
-        } else {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => SubCategoryScreen(
-                      slug: slug,
-                    )),
-          );
-        }
-      },
-      child: Card(
-          color: Colors.white,
-          elevation: 0,
-          child: Center(
-            child: Column(
-              children: <Widget>[
-                Image.network(
-                  imageUrl,
-                  width: 100,
-                  height: 100,
+      onTap: target == null
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ProductsScreen(name: name, query: target),
                 ),
-                Text(name,
-                    style: TextStyle(
-                        color: Color(0xFF000000),
-                        fontFamily: 'Roboto-Light.ttf',
-                        fontSize: 12))
-              ],
-            ),
-          )),
+              );
+            },
+      child: Card(
+        color: Colors.white,
+        elevation: 0,
+        child: Center(
+          child: Column(
+            children: <Widget>[
+              SizedBox(
+                width: 100,
+                height: 100,
+                child: assetImage != null
+                    ? Image.asset(assetImage!, width: 100, height: 100)
+                    : Image.network(
+                        imageUrl!,
+                        width: 100,
+                        height: 100,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const HugeIcon(
+                          icon: HugeIcons.strokeRoundedImageNotFound01,
+                          color: Color(0xFF999999),
+                          size: 40,
+                        ),
+                      ),
+              ),
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Color(0xFF000000),
+                  fontFamily: 'Roboto-Light.ttf',
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
