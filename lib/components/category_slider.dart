@@ -1,89 +1,58 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/models/CategoryModel.dart';
-import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
-import 'package:flutter_ecommerce_app/common_widget/grid_tiles_category.dart';
-import 'package:flutter_ecommerce_app/utils/Urls.dart';
-import 'package:http/http.dart';
 
-List<CategoryModel> categories;
+import '../common_widget/circular_progress.dart';
+import '../common_widget/error_view.dart';
+import '../common_widget/grid_tiles_category.dart';
+import '../data/catalog_scope.dart';
+import '../models/category.dart';
+import '../models/products_query.dart';
 
 class CategoryPage extends StatefulWidget {
-  String slug;
-  bool isSubList;
-
-  CategoryPage({Key key, this.slug, this.isSubList = false}) : super(key: key);
+  const CategoryPage({super.key});
 
   @override
-  _CategoryPageState createState() => _CategoryPageState();
+  State<CategoryPage> createState() => _CategoryPageState();
 }
 
 class _CategoryPageState extends State<CategoryPage> {
+  Future<List<Category>>? _future;
+
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= CatalogScope.of(context).fetchCategories();
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: getCategoryList(widget.slug, widget.isSubList),
-      builder: (context, AsyncSnapshot snapshot) {
-        switch (snapshot.connectionState) {
-          case ConnectionState.none:
-          case ConnectionState.waiting:
-            return CircularProgress();
-          default:
-            if (snapshot.hasError)
-              return Text('Error: ${snapshot.error}');
-            else
-              return createListView(context, snapshot, widget.isSubList);
+    return FutureBuilder<List<Category>>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const CircularProgress();
         }
+        if (snapshot.hasError) {
+          return ErrorView(message: 'Gagal memuat kategori: ${snapshot.error}');
+        }
+
+        final categories = snapshot.data ?? const <Category>[];
+        return GridView.count(
+          crossAxisCount: 3,
+          padding: const EdgeInsets.all(1.0),
+          childAspectRatio: 8.0 / 9.0,
+          children: categories
+              .map(
+                (category) => GridTile(
+                  child: GridTilesCategory(
+                    name: category.name,
+                    assetImage: Category.placeholderImage,
+                    destination: ProductsQuery.category(category.slug),
+                  ),
+                ),
+              )
+              .toList(),
+        );
       },
     );
   }
 }
-
-Widget createListView(
-    BuildContext context, AsyncSnapshot snapshot, bool isSubList) {
-  List<CategoryModel> values = snapshot.data;
-  return GridView.count(
-    crossAxisCount: 3,
-//    physics: NeverScrollableScrollPhysics(),
-    padding: EdgeInsets.all(1.0),
-    childAspectRatio: 8.0 / 9.0,
-    children: List<Widget>.generate(values.length, (index) {
-      return GridTile(
-          child: GridTilesCategory(
-        name: values[index].name,
-        imageUrl: values[index].imageUrl,
-        slug: values[index].slug,
-        fromSubProducts: isSubList,
-      ));
-    }),
-  );
-}
-
-Future<List<CategoryModel>> getCategoryList(String slug, bool isSubList) async {
-  if (isSubList) {
-    categories = null;
-  }
-  if (categories == null) {
-    Response response;
-    response = await get(Urls.ROOT_URL + slug);
-    int statusCode = response.statusCode;
-    final body = json.decode(response.body);
-    if (statusCode == 200) {
-      categories =
-          (body as List).map((i) => CategoryModel.fromJson(i)).toList();
-
-      return categories;
-    } else {
-      return categories = List();
-    }
-  } else {
-    return categories;
-  }
-}
-
-// https://api.evaly.com.bd/core/public/categories/?parent=bags-luggage-966bc8aac     sub cate by slug

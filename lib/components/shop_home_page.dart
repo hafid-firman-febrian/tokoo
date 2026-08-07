@@ -1,78 +1,58 @@
-import 'dart:convert';
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
-import 'package:flutter_ecommerce_app/common_widget/grid_tiles_category.dart';
-import 'package:flutter_ecommerce_app/models/ShopModel.dart';
-import 'package:flutter_ecommerce_app/utils/Urls.dart';
-import 'package:http/http.dart';
 
-ShopModel shopModel;
+import '../common_widget/circular_progress.dart';
+import '../common_widget/error_view.dart';
+import '../common_widget/grid_tiles_category.dart';
+import '../data/catalog_scope.dart';
+import '../models/shop.dart';
 
 class ShopHomePage extends StatefulWidget {
-  String slug;
-  bool isSubList;
+  const ShopHomePage({super.key});
 
-  ShopHomePage({Key key, this.slug, this.isSubList=false}) : super(key: key);
   @override
-  _ShopHomePageState createState() => _ShopHomePageState();
+  State<ShopHomePage> createState() => _ShopHomePageState();
 }
 
 class _ShopHomePageState extends State<ShopHomePage> {
+  Future<List<Shop>>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= CatalogScope.of(context).fetchShops();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: getCategoryList(widget.slug, widget.isSubList),
-      builder: (context, AsyncSnapshot snapshot) {
-        switch (snapshot.connectionState) {
-          case ConnectionState.none:
-          case ConnectionState.waiting:
-            return CircularProgress();
-          default:
-            if (snapshot.hasError)
-              return Text('Error: ${snapshot.error}');
-            else
-              return createListView(context, snapshot);
+    return FutureBuilder<List<Shop>>(
+      future: _future,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const CircularProgress();
         }
+        if (snapshot.hasError) {
+          return ErrorView(message: 'Gagal memuat toko: ${snapshot.error}');
+        }
+
+        final shops = snapshot.data ?? const <Shop>[];
+        return GridView.count(
+          crossAxisCount: 3,
+          padding: const EdgeInsets.all(1.0),
+          childAspectRatio: 8.0 / 9.0,
+          children: shops
+              .map(
+                (shop) => GridTile(
+                  // destination sengaja dikosongkan: DummyJSON tidak punya
+                  // relasi toko ke produk, jadi tile ini tidak dapat ditekan.
+                  child: GridTilesCategory(
+                    name: shop.shopName,
+                    imageUrl: shop.imageUrl,
+                  ),
+                ),
+              )
+              .toList(),
+        );
       },
     );
   }
 }
-
-Widget createListView(BuildContext context, AsyncSnapshot snapshot) {
-  ShopModel values = snapshot.data;
-  List<Data> results = values.data;
-  return GridView.count(
-    crossAxisCount: 3,
-    padding: EdgeInsets.all(1.0),
-    childAspectRatio: 8.0 / 9.0,
-    children: List<Widget>.generate(results.length, (index) {
-      return GridTile(
-          child: GridTilesCategory(
-              name: results[index].shopName,
-              imageUrl: results[index].shopImage,slug:results[index].slug));
-    }),
-  );
-}
-
-Future<ShopModel> getCategoryList(String slug, bool isSubList) async {
-  if (isSubList) {
-    shopModel = null;
-  }
-  if (shopModel == null) {
-    Response response =
-        await get(Urls.ROOT_URL + slug);
-    int statusCode = response.statusCode;
-    var body = json.decode(response.body);
-    log('${body}');
-    if (statusCode == 200) {
-      shopModel = ShopModel.fromJson(body);
-//    brandModel = (body).map((i) =>BrandModel.fromJson(body)) ;
-      return shopModel;
-    }
-  } else {
-    return shopModel;
-  }
-}
-//https://api.evaly.com.bd/core/public/category/shops/bags-luggage-966bc8aac/?page=1&limit=15
