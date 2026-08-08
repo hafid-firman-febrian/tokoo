@@ -1,59 +1,42 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/main.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-class BottomNavBarWidget extends StatefulWidget {
-  @override
-  _BottomNavBarWidgetState createState() => _BottomNavBarWidgetState();
-}
+class BottomNavBarWidget extends StatelessWidget {
+  const BottomNavBarWidget({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
-class _BottomNavBarWidgetState extends State<BottomNavBarWidget> {
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
   @override
   Widget build(BuildContext context) {
-    int _selectedIndex = 0;
-    void _onItemTapped(int index) {
-      setState(() {
-        _selectedIndex = index;
-        navigateToScreens(index);
-      });
-
-    }
-
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
+      currentIndex: currentIndex,
+      selectedItemColor: const Color(0xFFAA292E),
+      unselectedItemColor: const Color(0xFF545454),
+      onTap: onTap,
       items: const <BottomNavigationBarItem>[
         BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          title: Text(
-            'Home',
-            style: TextStyle(color: Color(0xFF545454)),
-          ),
+          icon: HugeIcon(icon: HugeIcons.strokeRoundedHome01),
+          label: 'Home',
         ),
         BottomNavigationBarItem(
-          icon: Icon(FontAwesomeIcons.heart),
-          title: Text(
-            'Wish List',
-            style: TextStyle(color: Color(0xFF545454)),
-          ),
+          icon: HugeIcon(icon: HugeIcons.strokeRoundedFavourite),
+          label: 'Wish List',
         ),
         BottomNavigationBarItem(
-          icon: Icon(FontAwesomeIcons.shoppingBag),
-          title: Text(
-            'Cart',
-            style: TextStyle(color: Color(0xFF545454)),
-          ),
+          icon: HugeIcon(icon: HugeIcons.strokeRoundedShoppingBag01),
+          label: 'Cart',
         ),
         BottomNavigationBarItem(
-          icon: Icon(FontAwesomeIcons.dashcube),
-          title: Text(
-            'Dashboard',
-            style: TextStyle(color: Color(0xFF545454)),
-          ),
+          icon: HugeIcon(icon: HugeIcons.strokeRoundedDashboardCircle),
+          label: 'Dashboard',
         ),
       ],
-      currentIndex: _selectedIndex,
-      selectedItemColor: Color(0xFFAA292E),
-      onTap: _onItemTapped,
     );
   }
 }
