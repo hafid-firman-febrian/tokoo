@@ -29,7 +29,7 @@ class PopularMenu extends StatelessWidget {
           _MenuEntry(
             icon: HugeIcons.strokeRoundedTruckDelivery,
             color: Color(0xFF5EB699),
-            label: 'Evaly Store',
+            label: 'Tokoo Store',
           ),
           _MenuEntry(
             icon: HugeIcons.strokeRoundedGift,
