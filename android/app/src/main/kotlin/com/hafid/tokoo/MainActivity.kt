@@ -1,4 +1,4 @@
-package com.tarikul.flutter_ecommerce_app
+package com.hafid.tokoo
 
 import io.flutter.embedding.android.FlutterActivity
 
