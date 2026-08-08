@@ -1,100 +1,115 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/common_widget/app_bar_widget.dart';
-import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
-import 'package:flutter_ecommerce_app/models/ProductDetails.dart';
-import 'package:flutter_ecommerce_app/utils/Urls.dart';
-import 'package:http/http.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-ProductDetails productDetails;
+import '../common_widget/app_bar_widget.dart';
+import '../common_widget/circular_progress.dart';
+import '../common_widget/error_view.dart';
+import '../data/catalog_scope.dart';
+import '../models/product_detail.dart';
 
 class ProductDetailScreen extends StatefulWidget {
-  String slug;
+  const ProductDetailScreen({super.key, required this.productId});
 
-  ProductDetailScreen({Key key, @required this.slug}) : super(key: key);
+  final int productId;
 
   @override
-  _ProductDetailScreenState createState() => _ProductDetailScreenState();
+  State<ProductDetailScreen> createState() => _ProductDetailScreenState();
 }
 
-//https://api.evaly.com.bd/core/public/products/leather-backpack-for-women-6dba2a50d/
-//https://api.evaly.com.bd/core/public/products/special-women-kids-cotton-panjabi-kameez-by-swapons-world-combo-pack-c8648f9f9/
-
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  Future<ProductDetail>? _future;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _future ??= CatalogScope.of(context).fetchProductDetail(widget.productId);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFfafafa),
+      backgroundColor: const Color(0xFFfafafa),
       appBar: appBarWidget(context),
-      body: FutureBuilder(
-        future: getDetailData(widget.slug),
-        builder: (context, AsyncSnapshot snapshot) {
-          switch (snapshot.connectionState) {
-            case ConnectionState.none:
-            case ConnectionState.waiting:
-              return CircularProgress();
-            default:
-              if (snapshot.hasError)
-                return Text('Error: ${snapshot.error}');
-              else
-                return createDetailView(context, snapshot);
+      body: FutureBuilder<ProductDetail>(
+        future: _future,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const CircularProgress();
           }
+          if (snapshot.hasError) {
+            return ErrorView(message: 'Gagal memuat produk: ${snapshot.error}');
+          }
+
+          final detail = snapshot.data;
+          if (detail == null) {
+            return const ErrorView(message: 'Produk tidak ditemukan.');
+          }
+          return _DetailBody(detail: detail);
         },
       ),
-      bottomNavigationBar: BottomNavBar(),
+      bottomNavigationBar: const _DetailBottomBar(),
     );
   }
 }
 
-class BottomNavBar extends StatelessWidget {
+class _DetailBottomBar extends StatelessWidget {
+  const _DetailBottomBar();
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(left: 20, right: 10),
+      padding: const EdgeInsets.only(left: 20, right: 10),
       child: Row(
         children: <Widget>[
-          Icon(
-            Icons.favorite_border,
+          const HugeIcon(
+            icon: HugeIcons.strokeRoundedFavourite,
             color: Color(0xFF5e5e5e),
           ),
-          Spacer(),
-          RaisedButton(
-            elevation: 0,
-            shape: new RoundedRectangleBorder(
-                borderRadius: new BorderRadius.only(
-                    topLeft: Radius.circular(10),
-                    bottomLeft: Radius.circular(10)),
-                side: BorderSide(color: Color(0xFFfef2f2))),
+          const Spacer(),
+          ElevatedButton(
             onPressed: () {},
-            color: Color(0xFFfef2f2),
-            textColor: Colors.white,
-            child: Container(
-              padding: EdgeInsets.only(left: 5, right: 5, top: 15, bottom: 15),
-              child: Text("Add to cart".toUpperCase(),
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xFFff665e))),
+            style: ElevatedButton.styleFrom(
+              elevation: 0,
+              backgroundColor: const Color(0xFFfef2f2),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  bottomLeft: Radius.circular(10),
+                ),
+                side: BorderSide(color: Color(0xFFfef2f2)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 15),
+            ),
+            child: Text(
+              'Add to cart'.toUpperCase(),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: Color(0xFFff665e),
+              ),
             ),
           ),
-          RaisedButton(
-            elevation: 0,
-            shape: new RoundedRectangleBorder(
-                borderRadius: new BorderRadius.only(
-                    topRight: Radius.circular(10),
-                    bottomRight: Radius.circular(10)),
-                side: BorderSide(color: Color(0xFFff665e))),
+          ElevatedButton(
             onPressed: () {},
-            color: Color(0xFFff665e),
-            textColor: Colors.white,
-            child: Container(
-              padding: EdgeInsets.only(left: 5, right: 5, top: 15, bottom: 15),
-              child: Text("available at shops".toUpperCase(),
-                  style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Color(0xFFFFFFFF))),
+            style: ElevatedButton.styleFrom(
+              elevation: 0,
+              backgroundColor: const Color(0xFFff665e),
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  topRight: Radius.circular(10),
+                  bottomRight: Radius.circular(10),
+                ),
+                side: BorderSide(color: Color(0xFFff665e)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 15),
+            ),
+            child: Text(
+              'available at shops'.toUpperCase(),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: Color(0xFFFFFFFF),
+              ),
             ),
           ),
         ],
@@ -103,198 +118,154 @@ class BottomNavBar extends StatelessWidget {
   }
 }
 
-Widget createDetailView(BuildContext context, AsyncSnapshot snapshot) {
-  ProductDetails values = snapshot.data;
-  return DetailScreen(
-    productDetails: values,
+class _DetailBody extends StatelessWidget {
+  const _DetailBody({required this.detail});
+
+  final ProductDetail detail;
+
+  static const TextStyle _label = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    color: Color(0xFF565656),
   );
-}
 
-class DetailScreen extends StatefulWidget {
-  ProductDetails productDetails;
-
-  DetailScreen({Key key, this.productDetails}) : super(key: key);
-
-  @override
-  _DetailScreenState createState() => _DetailScreenState();
-}
-
-class _DetailScreenState extends State<DetailScreen> {
   @override
   Widget build(BuildContext context) {
+    final image = detail.primaryImage;
+
     return SingleChildScrollView(
       child: Column(
         children: <Widget>[
-          /*Image.network(
-              widget.productDetails.data.productVariants[0].productImages[0]),*/
-          Image.network( widget.productDetails.data.productVariants[0].productImages[0],fit: BoxFit.fill,
-            loadingBuilder:(BuildContext context, Widget child,ImageChunkEvent loadingProgress) {
-              if (loadingProgress == null) return child;
-              return Center(
-                child: CircularProgressIndicator(
-                  value: loadingProgress.expectedTotalBytes != null ?
-                  loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes
-                      : null,
-                ),
-              );
-            },
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Container(
-            padding: EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 20),
-            color: Color(0xFFFFFFFF),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text("SKU".toUpperCase(),
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF565656))),
-                Text(widget.productDetails.data.productVariants[0].sku,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFFfd0100))),
-                Icon(
-                  Icons.arrow_forward_ios,
-                  color: Color(0xFF999999),
+          if (image != null)
+            Image.network(
+              image,
+              fit: BoxFit.fill,
+              errorBuilder: (context, error, stackTrace) =>
+                  const SizedBox(height: 200),
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) return child;
+                final expected = loadingProgress.expectedTotalBytes;
+                return Center(
+                  child: CircularProgressIndicator(
+                    value: expected != null
+                        ? loadingProgress.cumulativeBytesLoaded / expected
+                        : null,
+                  ),
+                );
+              },
+            ),
+          const SizedBox(height: 10),
+          _row('SKU'.toUpperCase(), detail.sku, valueColor: const Color(0xFFfd0100)),
+          const SizedBox(height: 10),
+          _priceRow(),
+          const SizedBox(height: 10),
+          _block('Description', Text(
+            detail.description,
+            textAlign: TextAlign.justify,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w400,
+              color: Color(0xFF4c4c4c),
+            ),
+          )),
+          const SizedBox(height: 10),
+          _block('Specification', Column(
+            children: detail.specifications
+                .map(
+                  (spec) => SizedBox(
+                    height: 30,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Text(
+                          spec.name,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xFF444444),
+                          ),
+                        ),
+                        Text(
+                          spec.value,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: Color(0xFF212121),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 )
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Container(
-            padding: EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 20),
-            color: Color(0xFFFFFFFF),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: <Widget>[
-                Text("Price".toUpperCase(),
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF565656))),
-                Text(
-                    "৳ ${(widget.productDetails.data.productVariants[0].maxPrice != null) ? widget.productDetails.data.productVariants[0].maxPrice : "Unavailable"}"
-                        .toUpperCase(),
-                    style: TextStyle(
-                        color: (widget.productDetails.data.productVariants[0]
-                                    .maxPrice !=
-                                null)
-                            ? Color(0xFFf67426)
-                            : Color(0xFF0dc2cd),
-                        fontFamily: 'Roboto-Light.ttf',
-                        fontSize: 20,
-                        fontWeight: FontWeight.w500)),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Container(
-            alignment: Alignment.topLeft,
-            width: double.infinity,
-            padding: EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 20),
-            color: Color(0xFFFFFFFF),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text("Description",
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF565656))),
-                SizedBox(
-                  height: 15,
-                ),
-                Text(
-                    "${widget.productDetails.data.productVariants[0].productDescription}",
-                    textAlign: TextAlign.justify,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF4c4c4c))),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Container(
-            alignment: Alignment.topLeft,
-            width: double.infinity,
-            padding: EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 20),
-            color: Color(0xFFFFFFFF),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text("Specification",
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF565656))),
-                SizedBox(
-                  height: 15,
-                ),
-                Column(
-                  children: generateProductSpecification(context),
-                )
-              ],
-            ),
-          )
+                .toList(),
+          )),
         ],
       ),
     );
   }
 
-  List<Widget> generateProductSpecification(BuildContext context) {
-    List<Widget> list = [];
-    int count = 0;
-    widget.productDetails.data.productSpecifications.forEach((specification) {
-      Widget element = Container(
-        height: 30,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: <Widget>[
-            Text(specification.specificationName,
-                textAlign: TextAlign.left,
-                style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF444444))),
-            Text(specification.specificationValue,
-                textAlign: TextAlign.left,
-                style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF212121))),
-          ],
-        ),
-      );
-      list.add(element);
-      count++;
-    });
-    return list;
+  Widget _row(String label, String value, {Color? valueColor}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+      color: const Color(0xFFFFFFFF),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          Text(label, style: _label),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: valueColor ?? const Color(0xFF565656),
+            ),
+          ),
+          const HugeIcon(
+            icon: HugeIcons.strokeRoundedArrowRight01,
+            color: Color(0xFF999999),
+            size: 20,
+          ),
+        ],
+      ),
+    );
   }
-}
 
-Future<ProductDetails> getDetailData(String slug) async {
-  Response response;
-  response = await get(Urls.ROOT_URL + slug);
-  int statusCode = response.statusCode;
-  final body = json.decode(response.body);
-  if (statusCode == 200) {
-    productDetails = ProductDetails.fromJson(body);
-    return productDetails;
-  } else {
-    return productDetails = ProductDetails();
+  Widget _priceRow() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+      color: const Color(0xFFFFFFFF),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: <Widget>[
+          Text('Price'.toUpperCase(), style: _label),
+          Text(
+            '\$ ${detail.price.toStringAsFixed(2)}',
+            style: const TextStyle(
+              color: Color(0xFFf67426),
+              fontFamily: 'Roboto-Light.ttf',
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _block(String title, Widget child) {
+    return Container(
+      alignment: Alignment.topLeft,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+      color: const Color(0xFFFFFFFF),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(title, textAlign: TextAlign.left, style: _label),
+          const SizedBox(height: 15),
+          child,
+        ],
+      ),
+    );
   }
 }
