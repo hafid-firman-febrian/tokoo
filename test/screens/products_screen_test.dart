@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/common_widget/circular_progress.dart';
-import 'package:flutter_ecommerce_app/common_widget/error_view.dart';
-import 'package:flutter_ecommerce_app/data/catalog_repository.dart';
-import 'package:flutter_ecommerce_app/data/catalog_scope.dart';
-import 'package:flutter_ecommerce_app/models/brand.dart';
-import 'package:flutter_ecommerce_app/models/category.dart';
-import 'package:flutter_ecommerce_app/models/product_detail.dart';
-import 'package:flutter_ecommerce_app/models/product_summary.dart';
-import 'package:flutter_ecommerce_app/models/products_query.dart';
-import 'package:flutter_ecommerce_app/models/shop.dart';
-import 'package:flutter_ecommerce_app/screens/products_screen.dart';
+import 'package:tokoo/common_widget/circular_progress.dart';
+import 'package:tokoo/common_widget/error_view.dart';
+import 'package:tokoo/data/catalog_repository.dart';
+import 'package:tokoo/data/catalog_scope.dart';
+import 'package:tokoo/models/brand.dart';
+import 'package:tokoo/models/category.dart';
+import 'package:tokoo/models/product_detail.dart';
+import 'package:tokoo/models/product_summary.dart';
+import 'package:tokoo/models/products_query.dart';
+import 'package:tokoo/models/shop.dart';
+import 'package:tokoo/screens/products_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class FakeCatalogRepository implements CatalogRepository {

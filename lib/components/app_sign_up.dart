@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
+import 'package:tokoo/components/app_sign_in.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class AppSingUp extends StatelessWidget {

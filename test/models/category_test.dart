@@ -1,4 +1,4 @@
-import 'package:flutter_ecommerce_app/models/category.dart';
+import 'package:tokoo/models/category.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

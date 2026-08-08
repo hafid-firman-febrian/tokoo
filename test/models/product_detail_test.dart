@@ -1,4 +1,4 @@
-import 'package:flutter_ecommerce_app/models/product_detail.dart';
+import 'package:tokoo/models/product_detail.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Cuplikan asli dari GET https://dummyjson.com/products/1
