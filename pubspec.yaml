@@ -1,5 +1,5 @@
-name: flutter_ecommerce_app
-description: A small attempt to make an e-commerce user interface in Flutter.
+name: tokoo
+description: Tokoo, an e-commerce user interface built in Flutter.
 publish_to: 'none'
 version: 1.0.0+2
 
