@@ -13,7 +13,7 @@ class AppSingUp extends StatelessWidget {
 
     return Scaffold(
       body: Container(
-        padding: EdgeInsets.only(left: 20, right: 20, top: 35, bottom: 30),
+        padding: const EdgeInsets.only(left: 20, right: 20, top: 35, bottom: 30),
         width: double.infinity,
         height: double.infinity,
         color: Colors.white70,
@@ -23,9 +23,9 @@ class AppSingUp extends StatelessWidget {
               flex: 1,
               child: InkWell(
                 child: Container(
-                  child: Align(
+                  child: const Align(
                     alignment: Alignment.topLeft,
-                    child: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
+                    child: HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
 
                   ),
 
@@ -46,7 +46,7 @@ class AppSingUp extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Image.asset("assets/images/ic_app_icon.png"),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   Row(
@@ -56,7 +56,7 @@ class AppSingUp extends StatelessWidget {
                         child: TextField(
                           showCursor: true,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(
+                            border: const OutlineInputBorder(
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10.0)),
                               borderSide: BorderSide(
@@ -65,9 +65,9 @@ class AppSingUp extends StatelessWidget {
                               ),
                             ),
                             filled: true,
-                            fillColor: Color(0xFFF2F3F5),
+                            fillColor: const Color(0xFFF2F3F5),
                             hintStyle: TextStyle(
-                              color: Color(0xFF666666),
+                              color: const Color(0xFF666666),
                               fontFamily: defaultFontFamily,
                               fontSize: defaultFontSize,
                             ),
@@ -75,7 +75,7 @@ class AppSingUp extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 10,
                       ),
                       Flexible(
@@ -83,7 +83,7 @@ class AppSingUp extends StatelessWidget {
                         child: TextField(
                           showCursor: true,
                           decoration: InputDecoration(
-                            border: OutlineInputBorder(
+                            border: const OutlineInputBorder(
                               borderRadius:
                                   BorderRadius.all(Radius.circular(10.0)),
                               borderSide: BorderSide(
@@ -92,9 +92,9 @@ class AppSingUp extends StatelessWidget {
                               ),
                             ),
                             filled: true,
-                            fillColor: Color(0xFFF2F3F5),
+                            fillColor: const Color(0xFFF2F3F5),
                             hintStyle: TextStyle(
-                              color: Color(0xFF666666),
+                              color: const Color(0xFF666666),
                               fontFamily: defaultFontFamily,
                               fontSize: defaultFontSize,
                             ),
@@ -104,13 +104,13 @@ class AppSingUp extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   TextField(
                     showCursor: true,
                     decoration: InputDecoration(
-                      border: OutlineInputBorder(
+                      border: const OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10.0)),
                         borderSide: BorderSide(
                           width: 0,
@@ -123,21 +123,21 @@ class AppSingUp extends StatelessWidget {
                         color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
-                      fillColor: Color(0xFFF2F3F5),
+                      fillColor: const Color(0xFFF2F3F5),
                       hintStyle: TextStyle(
-                          color: Color(0xFF666666),
+                          color: const Color(0xFF666666),
                           fontFamily: defaultFontFamily,
                           fontSize: defaultFontSize),
                       hintText: "Phone Number",
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   TextField(
                     showCursor: true,
                     decoration: InputDecoration(
-                      border: OutlineInputBorder(
+                      border: const OutlineInputBorder(
                         borderRadius: BorderRadius.all(Radius.circular(10.0)),
                         borderSide: BorderSide(
                           width: 0,
@@ -150,19 +150,19 @@ class AppSingUp extends StatelessWidget {
                         color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
-                      fillColor: Color(0xFFF2F3F5),
+                      fillColor: const Color(0xFFF2F3F5),
                       hintStyle: TextStyle(
-                        color: Color(0xFF666666),
+                        color: const Color(0xFF666666),
                         fontFamily: defaultFontFamily,
                         fontSize: defaultFontSize,
                       ),
                       hintText: "Invitation Code",
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
-                  Container(
+                  SizedBox(
                       width: double.infinity,
                       child: Row(
                         children: <Widget>[
@@ -174,7 +174,7 @@ class AppSingUp extends StatelessWidget {
                           Text(
                             " Leave empty if you don't have Invitation Code",
                             style: TextStyle(
-                              color: Color(0xFF666666),
+                              color: const Color(0xFF666666),
                               fontFamily: defaultFontFamily,
                               fontSize: defaultFontSize,
                               fontStyle: FontStyle.normal,
@@ -183,7 +183,7 @@ class AppSingUp extends StatelessWidget {
                           ),
                         ],
                       )),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
                   SizedBox(
@@ -209,7 +209,7 @@ class AppSingUp extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                 ],
@@ -227,7 +227,7 @@ class AppSingUp extends StatelessWidget {
                       child: Text(
                         "Already have an account? ",
                         style: TextStyle(
-                          color: Color(0xFF666666),
+                          color: const Color(0xFF666666),
                           fontFamily: defaultFontFamily,
                           fontSize: defaultFontSize,
                           fontStyle: FontStyle.normal,
@@ -238,14 +238,14 @@ class AppSingUp extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (context) => AppSignIn()),
+                          MaterialPageRoute(builder: (context) => const AppSignIn()),
                         );
                       },
                       child: Container(
                         child: Text(
                           "Sign In",
                           style: TextStyle(
-                            color: Color(0xFFAC252B),
+                            color: const Color(0xFFAC252B),
                             fontFamily: defaultFontFamily,
                             fontSize: defaultFontSize,
                             fontStyle: FontStyle.normal,
