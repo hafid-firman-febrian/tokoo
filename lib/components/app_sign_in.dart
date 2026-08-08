@@ -28,11 +28,9 @@ class _AppSignInState extends State<AppSignIn> {
             Flexible(
               flex: 1,
               child: InkWell(
-                child: Container(
-                  child: const Align(
-                    alignment: Alignment.topLeft,
-                    child: HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
-                  ),
+                child: const Align(
+                  alignment: Alignment.topLeft,
+                  child: HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
                 ),
                 onTap: () {
                   Navigator.pop(context);
@@ -166,15 +164,13 @@ class _AppSignInState extends State<AppSignIn> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Container(
-                      child: Text(
-                        "Don't have an account? ",
-                        style: TextStyle(
-                          color: const Color(0xFF666666),
-                          fontFamily: defaultFontFamily,
-                          fontSize: defaultFontSize,
-                          fontStyle: FontStyle.normal,
-                        ),
+                    Text(
+                      "Don't have an account? ",
+                      style: TextStyle(
+                        color: const Color(0xFF666666),
+                        fontFamily: defaultFontFamily,
+                        fontSize: defaultFontSize,
+                        fontStyle: FontStyle.normal,
                       ),
                     ),
                     InkWell(
@@ -184,15 +180,13 @@ class _AppSignInState extends State<AppSignIn> {
                           MaterialPageRoute(builder: (context) => const AppSingUp()),
                         )
                       },
-                      child: Container(
-                        child: Text(
-                          "Sign Up",
-                          style: TextStyle(
-                            color: const Color(0xFFAC252B),
-                            fontFamily: defaultFontFamily,
-                            fontSize: defaultFontSize,
-                            fontStyle: FontStyle.normal,
-                          ),
+                      child: Text(
+                        "Sign Up",
+                        style: TextStyle(
+                          color: const Color(0xFFAC252B),
+                          fontFamily: defaultFontFamily,
+                          fontSize: defaultFontSize,
+                          fontStyle: FontStyle.normal,
                         ),
                       ),
                     ),

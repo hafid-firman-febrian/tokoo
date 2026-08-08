@@ -22,12 +22,9 @@ class AppSingUp extends StatelessWidget {
             Flexible(
               flex: 1,
               child: InkWell(
-                child: Container(
-                  child: const Align(
-                    alignment: Alignment.topLeft,
-                    child: HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
-
-                  ),
+                child: const Align(
+                  alignment: Alignment.topLeft,
+                  child: HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
 
                 ),
                 onTap: (){
@@ -223,15 +220,13 @@ class AppSingUp extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Container(
-                      child: Text(
-                        "Already have an account? ",
-                        style: TextStyle(
-                          color: const Color(0xFF666666),
-                          fontFamily: defaultFontFamily,
-                          fontSize: defaultFontSize,
-                          fontStyle: FontStyle.normal,
-                        ),
+                    Text(
+                      "Already have an account? ",
+                      style: TextStyle(
+                        color: const Color(0xFF666666),
+                        fontFamily: defaultFontFamily,
+                        fontSize: defaultFontSize,
+                        fontStyle: FontStyle.normal,
                       ),
                     ),
                     InkWell(
@@ -241,15 +236,13 @@ class AppSingUp extends StatelessWidget {
                           MaterialPageRoute(builder: (context) => const AppSignIn()),
                         );
                       },
-                      child: Container(
-                        child: Text(
-                          "Sign In",
-                          style: TextStyle(
-                            color: const Color(0xFFAC252B),
-                            fontFamily: defaultFontFamily,
-                            fontSize: defaultFontSize,
-                            fontStyle: FontStyle.normal,
-                          ),
+                      child: Text(
+                        "Sign In",
+                        style: TextStyle(
+                          color: const Color(0xFFAC252B),
+                          fontFamily: defaultFontFamily,
+                          fontSize: defaultFontSize,
+                          fontStyle: FontStyle.normal,
                         ),
                       ),
                     ),
