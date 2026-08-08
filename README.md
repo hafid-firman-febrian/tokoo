@@ -101,19 +101,3 @@ memakai `http` client palsu untuk menegaskan penanganan galat. Uji widget
 `ProductsScreen` memasang `CatalogRepository` palsu lewat `CatalogScope`, sehingga
 berjalan sepenuhnya luring.
 
-## Identitas aplikasi
-
-| | |
-| --- | --- |
-| Nama paket Dart | `tokoo` |
-| Application ID / Bundle ID | `com.hafid.tokoo` |
-| Nama tampil | Tokoo |
-
-## Kredit
-
-Proyek ini dikembangkan dari aplikasi e-commerce Flutter karya
-**[Md Tarikul Islam](https://twitter.com/tarikul711)**, yang dibuat untuk tujuan
-belajar. Terima kasih atas fondasi UI-nya.
-
-Data produk berasal dari [dummyjson.com](https://dummyjson.com), sebuah API tiruan
-publik — tidak ada backend nyata di balik aplikasi ini.
