@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
+import 'package:hugeicons/hugeicons.dart';
 
-class AppSingUp extends StatelessWidget {
+class AppSingUp extends StatefulWidget {
+  const AppSingUp({super.key});
+
+  @override
+  State<AppSingUp> createState() => _AppSingUpState();
+}
+
+class _AppSingUpState extends State<AppSingUp> {
   @override
   Widget build(BuildContext context) {
     String defaultFontFamily = 'Roboto-Light.ttf';
@@ -22,7 +30,7 @@ class AppSingUp extends StatelessWidget {
                 child: Container(
                   child: Align(
                     alignment: Alignment.topLeft,
-                    child: Icon(Icons.close),
+                    child: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
 
                   ),
 
@@ -115,9 +123,9 @@ class AppSingUp extends StatelessWidget {
                         ),
                       ),
                       filled: true,
-                      prefixIcon: Icon(
-                        Icons.phone,
-                        color: Color(0xFF666666),
+                      prefixIcon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedSmartPhone01,
+                        color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
                       fillColor: Color(0xFFF2F3F5),
@@ -142,9 +150,9 @@ class AppSingUp extends StatelessWidget {
                         ),
                       ),
                       filled: true,
-                      prefixIcon: Icon(
-                        Icons.code,
-                        color: Color(0xFF666666),
+                      prefixIcon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedCode,
+                        color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
                       fillColor: Color(0xFFF2F3F5),
@@ -163,9 +171,9 @@ class AppSingUp extends StatelessWidget {
                       width: double.infinity,
                       child: Row(
                         children: <Widget>[
-                          Icon(
-                            Icons.info_outline,
-                            color: Color(0xFF666666),
+                          HugeIcon(
+                            icon: HugeIcons.strokeRoundedInformationCircle,
+                            color: const Color(0xFF666666),
                             size: defaultIconSize,
                           ),
                           Text(
@@ -183,27 +191,28 @@ class AppSingUp extends StatelessWidget {
                   SizedBox(
                     height: 15,
                   ),
-                  Container(
+                  SizedBox(
                     width: double.infinity,
-                    child: RaisedButton(
-                      padding: EdgeInsets.all(17.0),
+                    child: ElevatedButton(
                       onPressed: () {},
-                      child: Text(
-                        "Sign Up",
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFBC1F26),
+                        padding: const EdgeInsets.all(17.0),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15.0),
+                          side: const BorderSide(color: Color(0xFFBC1F26)),
+                        ),
+                      ),
+                      child: const Text(
+                        'Sign Up',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
                           fontFamily: 'Poppins-Medium.ttf',
                         ),
-                        textAlign: TextAlign.center,
                       ),
-                      color: Color(0xFFBC1F26),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: new BorderRadius.circular(15.0),
-                          side: BorderSide(color: Color(0xFFBC1F26))),
                     ),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: Color(0xFFF2F3F7)),
                   ),
                   SizedBox(
                     height: 10,

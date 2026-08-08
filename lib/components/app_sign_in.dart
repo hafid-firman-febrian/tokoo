@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter_ecommerce_app/components/app_sign_up.dart';
+import 'package:hugeicons/hugeicons.dart';
+
+import 'app_sign_up.dart';
 
 class AppSignIn extends StatefulWidget {
+  const AppSignIn({super.key});
+
   @override
-  _AppSignInState createState() => _AppSignInState();
+  State<AppSignIn> createState() => _AppSignInState();
 }
 
 class _AppSignInState extends State<AppSignIn> {
@@ -28,7 +31,7 @@ class _AppSignInState extends State<AppSignIn> {
                 child: Container(
                   child: Align(
                     alignment: Alignment.topLeft,
-                    child: Icon(Icons.close),
+                    child: const HugeIcon(icon: HugeIcons.strokeRoundedCancel01),
                   ),
                 ),
                 onTap: () {
@@ -61,9 +64,9 @@ class _AppSignInState extends State<AppSignIn> {
                         ),
                       ),
                       filled: true,
-                      prefixIcon: Icon(
-                        Icons.phone,
-                        color: Color(0xFF666666),
+                      prefixIcon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedSmartPhone01,
+                        color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
                       fillColor: Color(0xFFF2F3F5),
@@ -88,14 +91,14 @@ class _AppSignInState extends State<AppSignIn> {
                         ),
                       ),
                       filled: true,
-                      prefixIcon: Icon(
-                        Icons.lock_outline,
-                        color: Color(0xFF666666),
+                      prefixIcon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedLockPassword,
+                        color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
-                      suffixIcon: Icon(
-                        Icons.remove_red_eye,
-                        color: Color(0xFF666666),
+                      suffixIcon: HugeIcon(
+                        icon: HugeIcons.strokeRoundedView,
+                        color: const Color(0xFF666666),
                         size: defaultIconSize,
                       ),
                       fillColor: Color(0xFFF2F3F5),
@@ -126,27 +129,28 @@ class _AppSignInState extends State<AppSignIn> {
                   SizedBox(
                     height: 15,
                   ),
-                  Container(
+                  SizedBox(
                     width: double.infinity,
-                    child: RaisedButton(
-                      padding: EdgeInsets.all(17.0),
+                    child: ElevatedButton(
                       onPressed: () {},
-                      child: Text(
-                        "Sign In",
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFBC1F26),
+                        padding: const EdgeInsets.all(17.0),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15.0),
+                          side: const BorderSide(color: Color(0xFFBC1F26)),
+                        ),
+                      ),
+                      child: const Text(
+                        'Sign In',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,
                           fontFamily: 'Poppins-Medium.ttf',
                         ),
-                        textAlign: TextAlign.center,
                       ),
-                      color: Color(0xFFBC1F26),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: new BorderRadius.circular(15.0),
-                          side: BorderSide(color: Color(0xFFBC1F26))),
                     ),
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle, color: Color(0xFFF2F3F7)),
                   ),
                   SizedBox(
                     height: 10,
