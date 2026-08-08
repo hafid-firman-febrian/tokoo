@@ -91,5 +91,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ErrorView), findsOneWidget);
+    expect(find.textContaining('Gagal memuat produk'), findsOneWidget);
   });
 }
