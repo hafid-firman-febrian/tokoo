@@ -2,14 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_ecommerce_app/components/app_sign_in.dart';
 import 'package:hugeicons/hugeicons.dart';
 
-class AppSingUp extends StatefulWidget {
+class AppSingUp extends StatelessWidget {
   const AppSingUp({super.key});
 
-  @override
-  State<AppSingUp> createState() => _AppSingUpState();
-}
-
-class _AppSingUpState extends State<AppSingUp> {
   @override
   Widget build(BuildContext context) {
     String defaultFontFamily = 'Roboto-Light.ttf';
